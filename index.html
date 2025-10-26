@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>CodeQuest - Обучающий квест по HTML/CSS</title>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+		}
+
+		:root {
+			--primary: #2563eb;
+			--secondary: #7c3aed;
+			--accent: #06d6a0;
+			--dark: #1e293b;
+			--light: #f8fafc;
+			--danger: #ef4444;
+			--warning: #f59e0b;
+			--shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+		}
+
+		body {
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			color: var(--dark);
+			min-height: 100vh;
+			line-height: 1.6;
+		}
+
+		.container {
+			max-width: 1200px;
+			margin: 0 auto;
+			padding: 20px;
+		}
+
+		/* Header */
+		.header {
+			text-align: center;
+			margin-bottom: 40px;
+			color: white;
+		}
+
+		.logo {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 15px;
+			margin-bottom: 10px;
+		}
+
+		.logo i {
+			font-size: 3rem;
+			background: linear-gradient(135deg, var(--accent), var(--primary));
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+		}
+
+		.logo h1 {
+			font-size: 3rem;
+			background: linear-gradient(135deg, white, #e2e8f0);
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+		}
+
+		.subtitle {
+			font-size: 1.3rem;
+			opacity: 0.9;
+			margin-bottom: 30px;
+		}
+
+		/* Game Container */
+		.game-container {
+			display: grid;
+			grid-template-columns: 300px 1fr;
+			gap: 30px;
+			min-height: 70vh;
+		}
+
+		/* Progress Panel */
+		.progress-panel {
+			background: rgba(255, 255, 255, 0.95);
+			border-radius: 20px;
+			padding: 30px;
+			box-shadow: var(--shadow);
+			backdrop-filter: blur(10px);
+		}
+
+		.user-stats {
+			text-align: center;
+			margin-bottom: 30px;
+			padding-bottom: 20px;
+			border-bottom: 2px solid #e2e8f0;
+		}
+
+		.avatar {
+			width: 80px;
+			height: 80px;
+			background: linear-gradient(135deg, var(--primary), var(--secondary));
+			border-radius: 50%;
+			margin: 0 auto 15px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: white;
+			font-size: 2rem;
+		}
+
+		.level {
+			font-size: 0.9rem;
+			color: var(--primary);
+			font-weight: bold;
+		}
+
+		.progress-bar {
+			height: 8px;
+			background: #e2e8f0;
+			border-radius: 10px;
+			margin: 15px 0;
+			overflow: hidden;
+		}
+
+		.progress-fill {
+			height: 100%;
+			background: linear-gradient(90deg, var(--accent), var(--primary));
+			border-radius: 10px;
+			transition: width 0.5s ease;
+		}
+
+		.quest-list {
+			list-style: none;
+		}
+
+		.quest-item {
+			padding: 15px;
+			margin-bottom: 10px;
+			background: white;
+			border-radius: 12px;
+			border-left: 4px solid #e2e8f0;
+			cursor: pointer;
+			transition: all 0.3s ease;
+		}
+
+		.quest-item:hover {
+			transform: translateX(5px);
+			border-left-color: var(--primary);
+		}
+
+		.quest-item.active {
+			border-left-color: var(--accent);
+			background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+		}
+
+		.quest-item.completed {
+			border-left-color: var(--accent);
+			background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+		}
+
+		.quest-icon {
+			width: 30px;
+			height: 30px;
+			background: #e2e8f0;
+			border-radius: 50%;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			margin-right: 10px;
+			font-size: 0.8rem;
+		}
+
+		.quest-item.completed .quest-icon {
+			background: var(--accent);
+			color: white;
+		}
+
+		/* Game Area */
+		.game-area {
+			background: rgba(255, 255, 255, 0.95);
+			border-radius: 20px;
+			padding: 40px;
+			box-shadow: var(--shadow);
+			backdrop-filter: blur(10px);
+		}
+
+		.quest-title {
+			font-size: 2rem;
+			margin-bottom: 20px;
+			color: var(--dark);
+			display: flex;
+			align-items: center;
+			gap: 15px;
+		}
+
+		.quest-title i {
+			color: var(--primary);
+		}
+
+		.quest-description {
+			font-size: 1.1rem;
+			margin-bottom: 30px;
+			color: #64748b;
+			line-height: 1.8;
+		}
+
+		/* Code Editor */
+		.code-editor {
+			background: #1e293b;
+			border-radius: 12px;
+			overflow: hidden;
+			margin-bottom: 25px;
+			box-shadow: var(--shadow);
+		}
+
+		.editor-header {
+			background: #334155;
+			padding: 15px 20px;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			color: #94a3b8;
+		}
+
+		.editor-tabs {
+			display: flex;
+			gap: 10px;
+		}
+
+		.editor-tab {
+			padding: 5px 15px;
+			background: #475569;
+			border-radius: 6px;
+			font-size: 0.9rem;
+			cursor: pointer;
+		}
+
+		.editor-tab.active {
+			background: var(--primary);
+			color: white;
+		}
+
+		.editor-content {
+			padding: 25px;
+			font-family: 'Courier New', monospace;
+			color: #e2e8f0;
+			line-height: 1.5;
+			min-height: 200px;
+			max-height: 300px;
+			overflow-y: auto;
+		}
+
+		.code-line {
+			margin-bottom: 8px;
+		}
+
+		.code-tag {
+			color: #7dd3fc;
+		}
+
+		.code-attr {
+			color: #f472b6;
+		}
+
+		.code-value {
+			color: #86efac;
+		}
+
+		/* Challenge Area */
+		.challenge-area {
+			background: #f8fafc;
+			border-radius: 12px;
+			padding: 25px;
+			margin-bottom: 25px;
+			border: 2px dashed #cbd5e1;
+		}
+
+		.challenge-title {
+			font-size: 1.3rem;
+			margin-bottom: 15px;
+			color: var(--primary);
+			display: flex;
+			align-items: center;
+			gap: 10px;
+		}
+
+		.challenge-hint {
+			background: #fef3c7;
+			border-left: 4px solid var(--warning);
+			padding: 15px;
+			border-radius: 8px;
+			margin: 20px 0;
+			font-size: 0.95rem;
+		}
+
+		/* Actions */
+		.action-buttons {
+			display: flex;
+			gap: 15px;
+			margin-top: 30px;
+		}
+
+		.btn {
+			padding: 12px 30px;
+			border: none;
+			border-radius: 10px;
+			font-size: 1rem;
+			font-weight: 600;
+			cursor: pointer;
+			transition: all 0.3s ease;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		.btn-primary {
+			background: linear-gradient(135deg, var(--primary), var(--secondary));
+			color: white;
+		}
+
+		.btn-primary:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 5px 15px rgba(37, 99, 235, 0.4);
+		}
+
+		.btn-secondary {
+			background: #e2e8f0;
+			color: var(--dark);
+		}
+
+		.btn-secondary:hover {
+			background: #cbd5e1;
+		}
+
+		.btn-success {
+			background: var(--accent);
+			color: white;
+		}
+
+		.btn-success:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 5px 15px rgba(6, 214, 160, 0.4);
+		}
+
+		/* Achievements */
+		.achievements {
+			display: flex;
+			gap: 15px;
+			margin-top: 30px;
+			flex-wrap: wrap;
+		}
+
+		.achievement {
+			background: white;
+			padding: 15px;
+			border-radius: 12px;
+			text-align: center;
+			flex: 1;
+			min-width: 120px;
+			box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+			border: 2px solid #e2e8f0;
+		}
+
+		.achievement.unlocked {
+			border-color: var(--accent);
+			background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+		}
+
+		.achievement i {
+			font-size: 2rem;
+			margin-bottom: 10px;
+			color: #94a3b8;
+		}
+
+		.achievement.unlocked i {
+			color: var(--accent);
+		}
+
+		/* Responsive */
+		@media (max-width: 968px) {
+			.game-container {
+				grid-template-columns: 1fr;
+			}
+
+			.progress-panel {
+				order: 2;
+			}
+		}
+
+		/* Animation */
+		@keyframes pulse {
+			0% {
+				transform: scale(1);
+			}
+
+			50% {
+				transform: scale(1.05);
+			}
+
+			100% {
+				transform: scale(1);
+			}
+		}
+
+		.pulse {
+			animation: pulse 2s infinite;
+		}
+
+		/* Success Animation */
+		.success-animation {
+			position: fixed;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			background: rgba(255, 255, 255, 0.95);
+			padding: 40px;
+			border-radius: 20px;
+			text-align: center;
+			box-shadow: var(--shadow);
+			z-index: 1000;
+			display: none;
+		}
+
+		.success-animation i {
+			font-size: 4rem;
+			color: var(--accent);
+			margin-bottom: 20px;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="container">
+		<div class="header">
+			<div class="logo">
+				<i class="fas fa-code"></i>
+				<h1>CodeQuest</h1>
+			</div>
+			<p class="subtitle">Интерактивное обучение HTML и CSS через приключения!</p>
+		</div>
+
+		<div class="game-container">
+			<!-- Панель прогресса -->
+			<div class="progress-panel">
+				<div class="user-stats">
+					<div class="avatar">
+						<i class="fas fa-user"></i>
+					</div>
+					<h3>Веб-Разработчик</h3>
+					<div class="level">Уровень: <span id="level">1</span></div>
+					<div class="progress-bar">
+						<div class="progress-fill" id="progress-fill" style="width: 20%"></div>
+					</div>
+					<div>Прогресс: <span id="progress-text">20%</span></div>
+				</div>
+
+				<ul class="quest-list">
+					<li class="quest-item active" onclick="switchQuest(0)">
+						<span class="quest-icon"><i class="fas fa-play"></i></span>
+						Начало пути: Структура HTML
+					</li>
+					<li class="quest-item" onclick="switchQuest(1)">
+						<span class="quest-icon"><i class="fas fa-lock"></i></span>
+						Стилизация: Основы CSS
+					</li>
+					<li class="quest-item" onclick="switchQuest(2)">
+						<span class="quest-icon"><i class="fas fa-lock"></i></span>
+						Макеты: Flexbox и Grid
+					</li>
+					<li class="quest-item" onclick="switchQuest(3)">
+						<span class="quest-icon"><i class="fas fa-lock"></i></span>
+						Анимации и трансформации
+					</li>
+					<li class="quest-item" onclick="switchQuest(4)">
+						<span class="quest-icon"><i class="fas fa-lock"></i></span>
+						Адаптивный дизайн
+					</li>
+				</ul>
+			</div>
+
+			<!-- Игровая область -->
+			<div class="game-area">
+				<h2 class="quest-title">
+					<i class="fas fa-flag"></i>
+					<span id="current-quest-title">Начало пути: Структура HTML</span>
+				</h2>
+
+				<div class="quest-description" id="quest-description">
+					Добро пожаловать в мир веб-разработки! В этом квесте вы научитесь создавать базовую структуру
+					HTML-документа.
+					HTML - это каркас любой веб-страницы, который определяет её структуру и содержание.
+				</div>
+
+				<div class="code-editor">
+					<div class="editor-header">
+						<div class="editor-tabs">
+							<div class="editor-tab active">index.html</div>
+							<div class="editor-tab">style.css</div>
+						</div>
+						<div class="editor-actions">
+							<i class="fas fa-redo"></i>
+						</div>
+					</div>
+					<div class="editor-content" id="code-editor">
+						<div class="code-line"><span class="code-tag">&lt;!DOCTYPE html&gt;</span></div>
+						<div class="code-line"><span class="code-tag">&lt;html</span>
+							<span class="code-attr">lang</span>=<span class="code-value">"ru"</span><span class="code-tag">&gt;</span>
+						</div>
+						<div class="code-line"> <span class="code-tag">&lt;head&gt;</span></div>
+						<div class="code-line"> <span class="code-tag">&lt;meta</span>
+							<span class="code-attr">charset</span>=<span class="code-value">"UTF-8"</span><span class="code-tag">&gt;</span>
+						</div>
+						<div class="code-line"> <span class="code-tag">&lt;title&gt;</span>Моя первая
+							страница<span class="code-tag">&lt;/title&gt;</span></div>
+						<div class="code-line"> <span class="code-tag">&lt;/head&gt;</span></div>
+						<div class="code-line"> <span class="code-tag">&lt;body&gt;</span></div>
+						<div class="code-line"> <span class="code-tag">&lt;h1&gt;</span>Привет,
+							мир!<span class="code-tag">&lt;/h1&gt;</span></div>
+						<div class="code-line"> <span class="code-tag">&lt;p&gt;</span>Это моя первая
+							HTML-страница.<span class="code-tag">&lt;/p&gt;</span></div>
+						<div class="code-line"> <span class="code-tag">&lt;/body&gt;</span></div>
+						<div class="code-line"><span class="code-tag">&lt;/html&gt;</span></div>
+					</div>
+				</div>
+
+				<div class="challenge-area">
+					<h3 class="challenge-title">
+						<i class="fas fa-tasks"></i>
+						Задание
+					</h3>
+					<p>Добавьте в тело документа (&lt;body&gt;) новый абзац (&lt;p&gt;) с текстом "Я изучаю HTML!"</p>
+
+					<div class="challenge-hint">
+						<strong><i class="fas fa-lightbulb"></i> Подсказка:</strong> Используйте тег &lt;p&gt; для
+						создания абзаца
+					</div>
+
+					<div class="code-test">
+						<h4>Проверьте свой код:</h4>
+						<textarea id="code-input" placeholder="Введите ваш HTML код здесь..." rows="4" style="width: 100%; padding: 15px; border: 2px solid #e2e8f0; border-radius: 8px; font-family: 'Courier New', monospace;"></textarea>
+					</div>
+				</div>
+
+				<div class="action-buttons">
+					<button class="btn btn-secondary">
+                        <i class="fas fa-question-circle"></i>
+                        Помощь
+                    </button>
+					<button class="btn btn-primary" onclick="checkCode()">
+                        <i class="fas fa-play"></i>
+                        Проверить код
+                    </button>
+					<button class="btn btn-success" onclick="completeQuest()">
+                        <i class="fas fa-forward"></i>
+                        Следующий урок
+                    </button>
+				</div>
+
+				<div class="achievements">
+					<div class="achievement unlocked">
+						<i class="fas fa-star"></i>
+						<div>Первые шаги</div>
+					</div>
+					<div class="achievement">
+						<i class="fas fa-code"></i>
+						<div>10 заданий</div>
+					</div>
+					<div class="achievement">
+						<i class="fas fa-trophy"></i>
+						<div>Мастер CSS</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="success-animation" id="success-animation">
+		<i class="fas fa-check-circle pulse"></i>
+		<h2>Поздравляем!</h2>
+		<p>Задание успешно выполнено!</p>
+		<button class="btn btn-primary" onclick="hideSuccess()">Продолжить</button>
+	</div>
+
+	<script>
+		// Данные квестов
+        const quests = [
+            {
+                title: "Начало пути: Структура HTML",
+                description: "Изучите базовую структуру HTML-документа и основные теги.",
+                completed: false,
+                code: `<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Моя первая страница</title>
+</head>
+<body>
+    <h1>Привет, мир!</h1>
+    <p>Это моя первая HTML-страница.</p>
+    <p>Я изучаю HTML!</p>
+</body>
+</html>`
+            },
+            {
+                title: "Стилизация: Основы CSS",
+                description: "Научитесь добавлять стили к HTML-элементам с помощью CSS.",
+                completed: false
+            },
+            {
+                title: "Макеты: Flexbox и Grid",
+                description: "Освойте современные методы создания макетов веб-страниц.",
+                completed: false
+            },
+            {
+                title: "Анимации и трансформации",
+                description: "Добавьте интерактивности и анимаций вашим веб-страницам.",
+                completed: false
+            },
+            {
+                title: "Адаптивный дизайн",
+                description: "Создавайте сайты, которые отлично выглядят на всех устройствах.",
+                completed: false
+            }
+        ];
+
+        let currentQuest = 0;
+
+        function switchQuest(questIndex) {
+            if (questIndex <= currentQuest) {
+                currentQuest = questIndex;
+                updateQuestDisplay();
+            }
+        }
+
+        function updateQuestDisplay() {
+            document.getElementById('current-quest-title').textContent = quests[currentQuest].title;
+            document.getElementById('quest-description').textContent = quests[currentQuest].description;
+            
+            // Обновляем активный элемент в списке
+            document.querySelectorAll('.quest-item').forEach((item, index) => {
+                item.classList.remove('active');
+                if (index === currentQuest) {
+                    item.classList.add('active');
+                }
+                if (index < currentQuest) {
+                    item.classList.add('completed');
+                    item.querySelector('.quest-icon').innerHTML = '<i class="fas fa-check"></i>';
+                }
+            });
+        }
+
+        function checkCode() {
+            const userCode = document.getElementById('code-input').value.toLowerCase();
+            if (userCode.includes('<p>') && userCode.includes('я изучаю html')) {
+                showSuccess();
+            } else {
+                alert('Попробуйте еще раз! Убедитесь, что вы добавили тег <p> с текстом "Я изучаю HTML!"');
+            }
+        }
+
+        function showSuccess() {
+            document.getElementById('success-animation').style.display = 'block';
+        }
+
+        function hideSuccess() {
+            document.getElementById('success-animation').style.display = 'none';
+        }
+
+        function completeQuest() {
+            quests[currentQuest].completed = true;
+            
+            if (currentQuest < quests.length - 1) {
+                currentQuest++;
+                updateQuestDisplay();
+                updateProgress();
+            } else {
+                alert('Поздравляем! Вы завершили все квесты!');
+            }
+        }
+
+        function updateProgress() {
+            const completedQuests = quests.filter(quest => quest.completed).length;
+            const progress = (completedQuests / quests.length) * 100;
+            
+            document.getElementById('progress-fill').style.width = progress + '%';
+            document.getElementById('progress-text').textContent = Math.round(progress) + '%';
+            document.getElementById('level').textContent = Math.floor(completedQuests / 2) + 1;
+        }
+
+        // Инициализация
+        updateQuestDisplay();
+        updateProgress();
+	</script>
+</body>
+
+</html>
